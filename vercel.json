@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    { "source": "/creme.html", "destination": "/produit/creme", "permanent": true },
+    { "source": "/lait.html", "destination": "/produit/lait", "permanent": true },
+    { "source": "/lotion.html", "destination": "/produit/lotion", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
