@@ -164,19 +164,19 @@ export function CheckoutModal({ isOpen, onClose, fetchImpl }: CheckoutModalProps
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4">
       <div
-        className="fixed inset-0 bg-coya-espresso/50 backdrop-blur-[3px]"
+        className="fixed inset-0 bg-coya-espresso/55 backdrop-blur-[3px]"
         onClick={handleCloseAndReset}
         aria-hidden="true"
       />
 
-      {/* Wellina split popup layout adapted to COYA */}
+      {/* Wellina split popup on desktop + full-bleed mobile bottom sheet */}
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Finaliser votre commande COYA"
-        className="relative z-10 grid max-h-[92vh] w-full max-w-3xl grid-cols-1 overflow-hidden rounded-3xl border border-coya-hairline bg-coya-ivory shadow-2xl md:grid-cols-12"
+        className="relative z-10 grid max-h-[92dvh] w-full max-w-3xl grid-cols-1 overflow-hidden rounded-t-3xl border border-coya-hairline bg-coya-ivory shadow-2xl sm:rounded-3xl md:grid-cols-12"
       >
         {/* Left editorial panel (Wellina popup visual) */}
         <div className="relative hidden md:flex md:col-span-5 flex-col justify-between overflow-hidden bg-coya-espresso p-7 text-white">
@@ -204,26 +204,31 @@ export function CheckoutModal({ isOpen, onClose, fetchImpl }: CheckoutModalProps
           </div>
         </div>
 
-        {/* Right form / confirmation column */}
-        <div className="md:col-span-7 max-h-[92vh] overflow-y-auto p-6 sm:p-8">
-          <div className="flex items-start justify-between gap-4 border-b border-coya-hairline pb-4">
-            <div>
-              <p className="font-script text-2xl text-coya-terracotta leading-none mb-1 md:hidden">
-                La nature sur votre peau
-              </p>
-              <h2 className="font-display text-3xl font-normal text-coya-espresso">
-                Finaliser la commande
-              </h2>
+        {/* Right form / confirmation column with sticky mobile sheet header */}
+        <div className="md:col-span-7 max-h-[92dvh] overflow-y-auto overscroll-contain">
+          <div className="sticky top-0 z-20 border-b border-coya-hairline bg-coya-ivory/95 px-5 pb-3.5 pt-2.5 backdrop-blur-md sm:px-8 sm:pt-6 sm:pb-4">
+            <div className="mx-auto mb-2.5 h-1 w-10 rounded-full bg-coya-hairline sm:hidden" />
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="font-script text-2xl text-coya-terracotta leading-none mb-1 md:hidden">
+                  La nature sur votre peau
+                </p>
+                <h2 className="font-display text-3xl font-normal text-coya-espresso leading-tight">
+                  Finaliser la commande
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={handleCloseAndReset}
+                aria-label="Fermer la fenêtre de commande"
+                className="rounded-full border border-coya-hairline/80 bg-white p-2 text-coya-espresso transition hover:bg-coya-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-coya-terracotta"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={handleCloseAndReset}
-              aria-label="Fermer la fenêtre de commande"
-              className="rounded-full p-2 text-coya-muted transition hover:bg-coya-stone hover:text-coya-espresso focus:outline-none focus-visible:ring-2 focus-visible:ring-coya-terracotta"
-            >
-              <X className="h-5 w-5" />
-            </button>
           </div>
+
+          <div className="px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-5 sm:pb-8">
 
           {phase === 'confirmed' && (
             <div className="py-8 text-center space-y-4">
@@ -295,7 +300,7 @@ export function CheckoutModal({ isOpen, onClose, fetchImpl }: CheckoutModalProps
           )}
 
           {(phase === 'form' || phase === 'submitting') && (
-            <form onSubmit={handleEmailSubmit} noValidate className="mt-5 space-y-4">
+            <form onSubmit={handleEmailSubmit} noValidate className="space-y-4">
               <div className="flex flex-wrap items-center gap-2 rounded-xl bg-coya-stone px-4 py-2.5 text-xs text-coya-espresso">
                 <Truck className="h-4 w-4 text-coya-emerald shrink-0" aria-hidden="true" />
                 <span>
@@ -333,7 +338,7 @@ export function CheckoutModal({ isOpen, onClose, fetchImpl }: CheckoutModalProps
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Ex. Amina Mensah"
-                  className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2.5 text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2.5 text-base sm:text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
                 />
                 {errors.name && <p className="mt-1 text-xs text-coya-terracotta">{errors.name}</p>}
               </div>
@@ -352,7 +357,7 @@ export function CheckoutModal({ isOpen, onClose, fetchImpl }: CheckoutModalProps
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="+229 01 ..."
-                    className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2.5 text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2.5 text-base sm:text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
                   />
                   {errors.phone && (
                     <p className="mt-1 text-xs text-coya-terracotta">{errors.phone}</p>
@@ -372,7 +377,7 @@ export function CheckoutModal({ isOpen, onClose, fetchImpl }: CheckoutModalProps
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="vous@exemple.com"
-                    className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2.5 text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
+                    className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2.5 text-base sm:text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
                   />
                   {errors.email && (
                     <p className="mt-1 text-xs text-coya-terracotta">{errors.email}</p>
@@ -391,7 +396,7 @@ export function CheckoutModal({ isOpen, onClose, fetchImpl }: CheckoutModalProps
                   id="checkout-zone"
                   value={form.zone}
                   onChange={(e) => setForm({ ...form, zone: e.target.value })}
-                  className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2.5 text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2.5 text-base sm:text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
                 >
                   {DELIVERY_ZONES.map((z) => (
                     <option key={z.id} value={z.label}>
@@ -418,7 +423,7 @@ export function CheckoutModal({ isOpen, onClose, fetchImpl }: CheckoutModalProps
                   value={form.cityAddress}
                   onChange={(e) => setForm({ ...form, cityAddress: e.target.value })}
                   placeholder="Ex. Haie Vive, Cotonou — près de..."
-                  className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2 text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
+                  className="w-full rounded-xl border border-coya-hairline bg-coya-stone/70 px-3.5 py-2 text-base sm:text-sm text-coya-espresso focus:border-coya-terracotta focus:bg-white focus:outline-none"
                 />
                 {errors.cityAddress && (
                   <p className="mt-1 text-xs text-coya-terracotta">{errors.cityAddress}</p>
@@ -488,11 +493,12 @@ export function CheckoutModal({ isOpen, onClose, fetchImpl }: CheckoutModalProps
               </div>
 
               <p className="flex items-center justify-center gap-1.5 text-[11px] text-coya-muted pt-1">
-                <ShieldCheck className="h-3.5 w-3.5 text-coya-emerald" aria-hidden="true" />
+                <ShieldCheck className="h-3.5 w-3.5 text-coya-emerald shrink-0" aria-hidden="true" />
                 <span>Aucun paiement en ligne requis — vous réglez à la réception.</span>
               </p>
             </form>
           )}
+          </div>
         </div>
       </div>
     </div>

@@ -58,3 +58,22 @@ body {
 .hero-reveal-delay {
   animation: heroReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
+
+@keyframes marqueeTrack {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeTrack 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

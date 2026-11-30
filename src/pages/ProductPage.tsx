@@ -61,26 +61,26 @@ export function ProductPage({ onOpenCheckout }: ProductPageProps) {
                 type="button"
                 onClick={() => setActiveImageIdx(idx)}
                 aria-label={`Voir l'angle ${idx + 1} : ${item.alt}`}
-                className={`h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-xl border p-1 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-coya-terracotta ${
+                className={`h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-xl border transition focus:outline-none focus-visible:ring-2 focus-visible:ring-coya-terracotta ${
                   idx === activeImageIdx
-                    ? 'border-coya-espresso bg-white ring-1 ring-coya-espresso'
-                    : 'border-coya-hairline bg-coya-stone hover:border-coya-copper'
+                    ? 'border-coya-espresso bg-[#EFECE5] ring-1 ring-coya-espresso'
+                    : 'border-coya-hairline bg-[#EFECE5] hover:border-coya-copper'
                 }`}
               >
                 <img
                   src={item.src}
                   alt=""
-                  className="h-full w-full rounded-lg object-cover"
+                  className="h-full w-full object-cover"
                 />
               </button>
             ))}
           </div>
 
-          <div className="flex-1 w-full sm:self-start overflow-hidden rounded-2xl border border-coya-hairline/80 bg-[#F4F1EA] aspect-square flex items-center justify-center">
+          <div className="flex-1 w-full sm:self-start overflow-hidden rounded-2xl border border-coya-hairline/80 bg-[#EFECE5] aspect-square flex items-center justify-center">
             <img
               src={currentImage.src}
               alt={currentImage.alt}
-              className="h-full w-full object-contain"
+              className="h-full w-full object-cover"
             />
           </div>
         </div>

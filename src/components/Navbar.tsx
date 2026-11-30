@@ -12,6 +12,9 @@ const NAV_LINKS = [
   { label: 'Engagements', to: '/#engagements' },
 ];
 
+const ANNOUNCEMENT_TEXT =
+  'Livraison offerte partout au Bénin & en Afrique de l’Ouest • Paiement à la livraison • Soins naturels certifiés bio à l’huile de coco pure • ';
+
 export function Navbar() {
   const { totalCount, openDrawer } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -27,8 +30,13 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="bg-coya-forest px-4 py-2 text-center text-[11px] font-medium tracking-wide text-coya-ivory">
-        Livraison offerte partout au Bénin &amp; en Afrique de l’Ouest &bull; Paiement à la livraison
+      <div className="overflow-hidden bg-coya-forest py-2 text-[11px] font-medium tracking-wide text-coya-ivory">
+        <div className="animate-marquee whitespace-nowrap will-change-transform">
+          <span className="inline-block pr-8">{ANNOUNCEMENT_TEXT}{ANNOUNCEMENT_TEXT}</span>
+          <span className="inline-block pr-8" aria-hidden="true">
+            {ANNOUNCEMENT_TEXT}{ANNOUNCEMENT_TEXT}
+          </span>
+        </div>
       </div>
 
       <div className="border-b border-coya-hairline bg-coya-ivory/95 backdrop-blur-md">

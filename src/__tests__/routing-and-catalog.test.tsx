@@ -92,6 +92,11 @@ describe('Routing, catalog accuracy, legacy redirects, and legal pages', () => {
     expect(screen.getByAltText(/Crème nourrissante COYA 250 gr vu de face/i)).toBeInTheDocument();
     await cremeView.user.click(screen.getByLabelText(/Voir l'angle 2/i));
     expect(screen.getByAltText(/Crème COYA ouvert avec son couvercle cuivré/i)).toBeInTheDocument();
+    expect(screen.getByRole('main').innerHTML).not.toContain('creme-label-back');
+    cremeView.unmount();
+
+    renderAtRoute('/produit/lotion');
+    expect(screen.getByRole('main').innerHTML).not.toContain('lotion-label');
   });
 
   it('navigates across Mentions légales, Confidentialité, and Livraison & Retours from footer links', async () => {

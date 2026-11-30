@@ -95,7 +95,7 @@ export function ProductCollection() {
 
                 <Link
                   to={product.route}
-                  className="relative mb-5 block aspect-square overflow-hidden rounded-xl bg-coya-stone focus:outline-none focus-visible:ring-2 focus-visible:ring-coya-terracotta"
+                  className="relative mb-5 block aspect-square overflow-hidden rounded-xl bg-[#EFECE5] focus:outline-none focus-visible:ring-2 focus-visible:ring-coya-terracotta"
                 >
                   <img
                     src={product.gallery[0].src}
@@ -105,9 +105,7 @@ export function ProductCollection() {
                   <img
                     src={product.hoverImage}
                     alt={`${product.name} — vue détaillée`}
-                    className={`absolute inset-0 h-full w-full transition-opacity duration-500 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 ${
-                      product.id === 'lait' ? 'object-contain p-4 bg-white' : 'object-cover'
-                    }`}
+                    className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
                   />
                 </Link>
               </div>

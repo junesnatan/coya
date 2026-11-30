@@ -59,12 +59,10 @@ def main() -> None:
         save_webp(load_image(dz, "DOSSIER COYA/4444444.png"), "creme-lid.webp", 1000, 84, False)
         save_webp(load_image(dz, "DOSSIER COYA/55555555555.png"), "creme-duo.webp", 1000, 84, False)
         save_webp(load_image(dz, "DOSSIER COYA/22222222222222.png"), "creme-stack.webp", 1000, 84, False)
-        save_webp(load_image(dz, "DOSSIER COYA/La nature sur votre peau (2).png"), "creme-label-back.webp", 1100, 84, False)
         save_webp(load_image(sz, "site coya/lait.png"), "lait-duo.webp", 900, 86, True)
         save_webp(load_image(sz, "site coya/lotion.png"), "lotion-studio.webp", 900, 86, True)
         save_webp(load_image(dz, "DOSSIER COYA/7777777777.png"), "lotion-open.webp", 1000, 84, False)
         save_webp(load_image(dz, "DOSSIER COYA/8888888.png"), "lotion-box.webp", 1000, 84, False)
-        save_webp(load_image(dz, "DOSSIER COYA/100 ml (1).png"), "lotion-label.webp", 1100, 84, False)
         save_webp(load_image(dz, "DOSSIER COYA/mockup.png"), "campaign-banner.webp", 1300, 84, False)
 
     for f in sorted(OUT_DIR.iterdir()):

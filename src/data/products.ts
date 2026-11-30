@@ -6,14 +6,12 @@ import cremeTexture from '../assets/coya/creme-texture.webp';
 import cremeLid from '../assets/coya/creme-lid.webp';
 import cremeDuo from '../assets/coya/creme-duo.webp';
 import cremeStack from '../assets/coya/creme-stack.webp';
-import cremeLabelBack from '../assets/coya/creme-label-back.webp';
 import laitStudio from '../assets/coya/lait-studio.webp';
 import laitDuo from '../assets/coya/lait-duo.webp';
 import lotionRefined from '../assets/coya/lotion-refined.webp';
 import lotionStudio from '../assets/coya/lotion-studio.webp';
 import lotionOpen from '../assets/coya/lotion-open.webp';
 import lotionBox from '../assets/coya/lotion-box.webp';
-import lotionLabel from '../assets/coya/lotion-label.webp';
 
 export type ProductId = 'creme' | 'lait' | 'lotion';
 
@@ -77,7 +75,6 @@ export const PRODUCTS: Product[] = [
       { src: cremeFront, alt: 'Packshot original Crème COYA 250 gr' },
       { src: cremeDuo, alt: 'Vue recto et verso éco-responsable de la Crème COYA 250 gr' },
       { src: cremeStack, alt: 'Trois pots de Crème nourrissante COYA 250 gr' },
-      { src: cremeLabelBack, alt: 'Étiquette et engagements environnementaux Crème COYA 250 gr' },
     ],
     hoverImage: cremeTexture,
     route: '/produit/creme',
@@ -153,7 +150,6 @@ export const PRODUCTS: Product[] = [
       { src: lotionOpen, alt: 'Coffret ouvert et flacon compte-gouttes Lotion COYA' },
       { src: lotionBox, alt: 'Présentation studio du coffret et du flacon Lotion COYA 100 ml' },
       { src: lotionStudio, alt: 'Rendu original coffret et flacon Lotion COYA 100 ml' },
-      { src: lotionLabel, alt: 'Détail de la formule complète sur l’étiquette Lotion COYA 100 ml' },
     ],
     hoverImage: lotionOpen,
     route: '/produit/lotion',

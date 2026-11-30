@@ -102,14 +102,14 @@ L'ancien prototype statique souffrait d'incohérences majeures : photo d'accueil
 - **Description courte :** Texture riche et onctueuse à absorption complète, pensée pour nourrir intensément les peaux sèches sans fini gras.
 - **Ingrédients exacts :** Huile de coco vierge, Beurre de karité, Extrait d'aloe vera, Vitamine E — *Formule certifiée bio et sans parabènes.*
 - **Utilisation :** Appliquer sur peau propre et sèche, en massant délicatement jusqu'à absorption complète.
-- **Galerie multi-angles (dans l'ordre) :**
-  1. `site coya/mockup.png` → `creme-front.png` (pot fermé face transparente — image principale)
-  2. `site coya/creme.png` → `creme-open.png` (pot ouvert flottant avec couvercle cuivré — également utilisé en Hero)
-  3. `DOSSIER COYA/3333333333.png` → `creme-texture.webp` (vue plongeante révélant la texture onctueuse)
-  4. `DOSSIER COYA/4444444.png` → `creme-lid.webp` (pot ouvert avec couvercle brossé)
-  5. `DOSSIER COYA/55555555555.png` → `creme-duo.webp` (double vue face et verso éco-responsable)
-  6. `DOSSIER COYA/22222222222222.png` → `creme-stack.webp` (empilement de trois pots)
-  7. `DOSSIER COYA/La nature sur votre peau (2).png` → `creme-label-back.webp` (étiquette déployée `250 gr` & engagements éco-responsables — optionnelle en dernier angle technique)
+- **Galerie multi-angles (dans l'ordre — uniquement des visuels du pot avec étiquette appliquée) :**
+  1. `creme-studio.webp` (pot fermé face studio — image principale `1000×1000`)
+  2. `creme-open.webp` (pot ouvert flottant avec couvercle cuivré `1000×1000`)
+  3. `creme-texture.webp` (vue plongeante révélant la texture onctueuse `1000×1000`)
+  4. `creme-lid.webp` (pot ouvert avec couvercle brossé `1000×1000`)
+  5. `creme-front.webp` (packshot original `250 gr` `1000×1000`)
+  6. `creme-duo.webp` (double vue face et verso éco-responsable `1000×1000`)
+  7. `creme-stack.webp` (empilement de trois pots `1000×1000`)
 
 ### 2. Lait Nourrissant à l'Huile de Coco (`id: "lait"`)
 - **Route :** `/produit/lait` (redirection `/lait.html`)
@@ -131,11 +131,11 @@ L'ancien prototype statique souffrait d'incohérences majeures : photo d'accueil
 - **Description courte :** Élixir botanique en flacon pipette avec étui cylindrique éco-conçu, enrichi à la lavande et à la camomille pour apaiser et illuminer le teint.
 - **Ingrédients exacts :** Huile de coco pressée à froid, Beurre de karité, Extrait d'aloe vera, Vitamine E, Huile essentielle de lavande, Extrait de camomille — *Formule certifiée bio et sans parabènes.*
 - **Utilisation :** Appliquer sur peau propre et sèche, en massant délicatement jusqu'à absorption complète.
-- **Galerie multi-angles :**
-  1. `site coya/lotion.png` → `lotion-studio.png` (flacon pipette & étui botanique cylindrique — image principale)
-  2. `DOSSIER COYA/7777777777.png` → `lotion-open.webp` (coffret ouvert & pipette en verre)
-  3. `DOSSIER COYA/8888888.png` → `lotion-box.webp` (coffret fermé et flacon en studio)
-  4. `DOSSIER COYA/100 ml (1).png` → `lotion-label.webp` (détail graphique de l'étiquette `100 ml`)
+- **Galerie multi-angles (uniquement les visuels coffret + flacon, sans étiquette isolée) :**
+  1. `lotion-refined.webp` (flacon pipette & étui botanique cylindrique — image principale `1000×1000`)
+  2. `lotion-open.webp` (coffret ouvert & pipette en verre `1000×1000`)
+  3. `lotion-box.webp` (coffret fermé et flacon en studio `1000×1000`)
+  4. `lotion-studio.webp` (rendu original coffret & flacon `1000×1000`)
 
 ### Sections éditoriales d'accueil
 1. **Hero asymétrique :** Signature script + présentation gamme + `creme-open.png`.
