@@ -80,6 +80,8 @@ describe('Routing, catalog accuracy, legacy redirects, and legal pages', () => {
     const mainLaitSection = screen.getByRole('main');
     expect(mainLaitSection.textContent).toContain('350 gr');
     expect(mainLaitSection.innerHTML).not.toContain('creme-label-back');
+    expect(mainLaitSection.innerHTML).not.toContain('lait-detail');
+    expect(screen.queryByLabelText(/Voir l'angle 3/i)).not.toBeInTheDocument();
     expect(mainLaitSection.textContent).not.toContain('250 gr — Lait');
 
     await laitView.user.click(screen.getByLabelText(/Voir l'angle 2/i));

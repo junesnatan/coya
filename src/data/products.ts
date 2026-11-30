@@ -9,7 +9,6 @@ import cremeStack from '../assets/coya/creme-stack.webp';
 import cremeLabelBack from '../assets/coya/creme-label-back.webp';
 import laitStudio from '../assets/coya/lait-studio.webp';
 import laitDuo from '../assets/coya/lait-duo.webp';
-import laitDetail from '../assets/coya/lait-detail.webp';
 import lotionRefined from '../assets/coya/lotion-refined.webp';
 import lotionStudio from '../assets/coya/lotion-studio.webp';
 import lotionOpen from '../assets/coya/lotion-open.webp';
@@ -114,12 +113,8 @@ export const PRODUCTS: Product[] = [
     gallery: [
       { src: laitStudio, alt: 'Flacon Lait nourrissant COYA 350 gr en studio' },
       { src: laitDuo, alt: 'Flacons recto et verso du Lait COYA 350 gr' },
-      {
-        src: laitDetail,
-        alt: 'Détail des ingrédients et engagements du Lait COYA 350 gr',
-      },
     ],
-    hoverImage: laitDetail,
+    hoverImage: laitDuo,
     route: '/produit/lait',
   },
   {

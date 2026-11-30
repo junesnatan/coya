@@ -44,20 +44,6 @@ def save_tight_logo(zf: zipfile.ZipFile, member: str, out_name: str) -> None:
     img.save(OUT_DIR / out_name, format="PNG", optimize=True)
 
 
-def save_lait_detail(zf: zipfile.ZipFile, member: str, out_name: str) -> None:
-    img = load_image(zf, member).convert("RGBA")
-    # Frame the unobstructed upper back label (copper cap + Ingredients card + Utilisation)
-    # cleanly above the front bottle's portrait overlay
-    crop_box = (
-        round(img.width * 0.545),
-        round(img.height * 0.13),
-        round(img.width * 0.825),
-        round(img.height * 0.50),
-    )
-    cropped = img.crop(crop_box)
-    save_webp(cropped, out_name, max_width=640, quality=85, preserve_alpha=True)
-
-
 def main() -> None:
     # Remove old pre-optimization files cleanly
     for old in OUT_DIR.iterdir():
@@ -75,7 +61,6 @@ def main() -> None:
         save_webp(load_image(dz, "DOSSIER COYA/22222222222222.png"), "creme-stack.webp", 1000, 84, False)
         save_webp(load_image(dz, "DOSSIER COYA/La nature sur votre peau (2).png"), "creme-label-back.webp", 1100, 84, False)
         save_webp(load_image(sz, "site coya/lait.png"), "lait-duo.webp", 900, 86, True)
-        save_lait_detail(sz, "site coya/lait.png", "lait-detail.webp")
         save_webp(load_image(sz, "site coya/lotion.png"), "lotion-studio.webp", 900, 86, True)
         save_webp(load_image(dz, "DOSSIER COYA/7777777777.png"), "lotion-open.webp", 1000, 84, False)
         save_webp(load_image(dz, "DOSSIER COYA/8888888.png"), "lotion-box.webp", 1000, 84, False)

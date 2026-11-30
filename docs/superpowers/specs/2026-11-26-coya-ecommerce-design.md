@@ -119,9 +119,9 @@ L'ancien prototype statique souffrait d'incohérences majeures : photo d'accueil
 - **Description courte :** Émulsion fluide, légère et soyeuse pour envelopper le corps de douceur au quotidien, en toute saison.
 - **Ingrédients exacts :** Huile de coco bio, Beurre de karité, Extrait d'aloe vera, Vitamine E — *Formule certifiée bio et sans parabènes.*
 - **Utilisation :** Appliquer sur peau propre et sèche, en massant délicatement jusqu'à absorption complète.
-- **Galerie multi-angles (sans jamais inclure d'étiquette `250 gr`) :**
-  1. `site coya/lait.png` → `lait-duo.png` (double flacon `350 gr` face & dos transparent — image principale)
-  2. `lait-detail.png` : recadrage haute définition sur la partie droite/dos du flacon dans `site coya/lait.png` mettant en valeur les engagements éco-responsables et la composition exacte (pour le survol de carte et la galerie produit).
+- **Galerie multi-angles (sans jamais inclure d'étiquette `250 gr` ni de zoom coupé) :**
+  1. `lait-studio.webp` (flacon studio principal `350 gr`)
+  2. `lait-duo.webp` (double flacon `350 gr` face & dos transparent, également utilisé au survol sur la carte produit)
 
 ### 3. Lotion Nourrissante à l'Huile de Coco (`id: "lotion"`)
 - **Route :** `/produit/lotion` (redirection `/lotion.html`)
