@@ -1,76 +1,120 @@
-import { Leaf, ShieldCheck, Truck } from 'lucide-react';
-import cremeOpen from '../assets/coya/creme-open.png';
-import patternBotanical from '../assets/coya/pattern-botanical.png';
+import { useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import heroElixir from '../assets/coya/hero-elixir.webp';
+import heroMaison from '../assets/coya/hero-maison.webp';
+
+interface HeroSlide {
+  id: string;
+  titlePrefix: string;
+  titleItalic: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaHref: string;
+  image: string;
+  imageAlt: string;
+}
+
+const SLIDES: HeroSlide[] = [
+  {
+    id: 'elixir',
+    titlePrefix: 'L’éclat naturel',
+    titleItalic: 'sur votre peau.',
+    subtitle:
+      'Des soins purs à l’huile de coco pressée à froid, beurre de karité et aloe vera — certifiés bio, sans parabènes et livrés gratuitement en Afrique de l’Ouest.',
+    ctaLabel: 'Découvrir la collection',
+    ctaHref: '#collection',
+    image: heroElixir,
+    imageAlt: 'Peau hydratée et lumineuse sous la lumière dorée des tropiques',
+  },
+  {
+    id: 'maison',
+    titlePrefix: 'Hydrate, nourrit,',
+    titleItalic: 'sublime.',
+    subtitle:
+      'Formulés à Cotonou à partir d’actifs bruts issus de filières responsables pour révéler la beauté naturelle de chaque peau.',
+    ctaLabel: 'Explorer le rituel',
+    ctaHref: '#rituel',
+    image: heroMaison,
+    imageAlt: 'Noix de coco fraîche, beurre de karité pur, aloe vera et camomille sur pierre naturelle',
+  },
+];
 
 export function HeroSection() {
-  return (
-    <section className="relative overflow-hidden border-b border-coya-hairline bg-coya-ivory">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-0 h-full w-full max-w-2xl opacity-[0.06] select-none"
-        style={{
-          backgroundImage: `url(${patternBotanical})`,
-          backgroundSize: '440px',
-          backgroundRepeat: 'repeat',
-        }}
-      />
+  const [activeIdx, setActiveIdx] = useState(0);
+  const slide = SLIDES[activeIdx];
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
-        <div className="hero-reveal lg:col-span-6 space-y-6">
-          <p className="font-script text-4xl sm:text-5xl text-coya-terracotta leading-none">
+  const goPrev = () => setActiveIdx((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  const goNext = () => setActiveIdx((prev) => (prev + 1) % SLIDES.length);
+
+  return (
+    <section className="relative overflow-hidden bg-coya-espresso text-white">
+      <div className="absolute inset-0">
+        <img
+          src={slide.image}
+          alt={slide.imageAlt}
+          className="h-full w-full object-cover object-center transition-opacity duration-700"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-coya-espresso/60 via-coya-espresso/45 to-coya-espresso/75"
+        />
+      </div>
+
+      <div className="relative mx-auto flex min-h-[540px] max-w-7xl flex-col justify-between px-5 py-14 sm:px-8 sm:py-16 lg:min-h-[600px]">
+        <div className="my-auto mx-auto max-w-3xl text-center space-y-5 hero-reveal">
+          <p className="font-script text-4xl sm:text-5xl text-coya-cream-pill leading-none">
             La nature sur votre peau
           </p>
 
-          <h1 className="font-display text-4xl font-medium leading-[1.06] tracking-[-0.015em] text-coya-espresso sm:text-5xl lg:text-6xl">
-            L’essence pure du coco, formulée à Cotonou.
+          <h1 className="font-display text-5xl font-normal leading-[1.03] tracking-[-0.01em] text-white sm:text-6xl lg:text-[74px]">
+            {slide.titlePrefix} <em className="italic">{slide.titleItalic}</em>
           </h1>
 
-          <p className="max-w-xl text-base leading-relaxed text-coya-muted sm:text-lg">
-            Trois soins essentiels certifiés bio et sans parabènes pour nourrir, apaiser et illuminer votre peau jour après jour.
+          <p className="mx-auto max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+            {slide.subtitle}
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="pt-2">
             <a
-              href="#collection"
-              className="rounded-full bg-coya-terracotta px-8 py-3.5 text-sm font-medium text-white transition hover:bg-coya-terracotta-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-coya-terracotta focus-visible:ring-offset-2"
+              href={slide.ctaHref}
+              className="inline-flex items-center gap-3 rounded-full bg-coya-cream-pill pl-6 pr-2 py-2 text-sm font-medium text-coya-espresso transition hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
-              Découvrir la collection
+              <span>{slide.ctaLabel}</span>
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-coya-espresso text-white">
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
             </a>
-            <a
-              href="#rituel"
-              className="rounded-full border border-coya-hairline bg-white px-7 py-3.5 text-sm font-medium text-coya-espresso transition hover:border-coya-copper focus:outline-none focus-visible:ring-2 focus-visible:ring-coya-terracotta"
-            >
-              Explorer le rituel
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 border-t border-coya-hairline pt-6 text-xs text-coya-muted sm:grid-cols-3">
-            <div className="flex items-center gap-2">
-              <Leaf className="h-4 w-4 text-coya-emerald shrink-0" strokeWidth={1.6} aria-hidden="true" />
-              <span>Certifié bio &amp; sans parabènes</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Truck className="h-4 w-4 text-coya-emerald shrink-0" strokeWidth={1.6} aria-hidden="true" />
-              <span>Livraison gratuite en Afrique de l’Ouest</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-coya-emerald shrink-0" strokeWidth={1.6} aria-hidden="true" />
-              <span>Paiement à la livraison</span>
-            </div>
           </div>
         </div>
 
-        <div className="hero-reveal-delay lg:col-span-6 flex items-center justify-center">
-          <div className="relative flex w-full max-w-lg items-center justify-center">
+        {/* 2-slide pager matching Wellina */}
+        <div className="mt-10 flex items-center justify-center gap-5 text-xs font-medium text-white/90">
+          <span>
+            {activeIdx + 1} / {SLIDES.length}
+          </span>
+          <div className="h-[1px] w-24 bg-white/35 overflow-hidden">
             <div
-              aria-hidden="true"
-              className="absolute inset-8 rounded-full bg-coya-stone/90"
+              className="h-full bg-coya-cream-pill transition-all duration-300"
+              style={{ width: `${((activeIdx + 1) / SLIDES.length) * 100}%` }}
             />
-            <img
-              src={cremeOpen}
-              alt="Pot ouvert de Crème nourrissante à l’huile de coco COYA 250 gr"
-              className="relative z-10 w-full max-w-[440px] object-contain drop-shadow-[0_24px_34px_rgba(43,27,22,0.14)]"
-            />
+          </div>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Diapositive précédente"
+              className="rounded-full p-1.5 text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Diapositive suivante"
+              className="rounded-full p-1.5 text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </div>

@@ -19,7 +19,12 @@ export function CurrencySelector({ variant = 'navbar', id = 'currency-select' }:
 
   return (
     <div className="inline-flex items-center gap-1.5" title={statusTitle}>
-      <Globe className="h-3.5 w-3.5 text-coya-muted shrink-0" aria-hidden="true" />
+      <Globe
+        className={`h-3.5 w-3.5 shrink-0 ${
+          variant === 'footer' ? 'text-coya-cream-pill' : 'text-coya-muted'
+        }`}
+        aria-hidden="true"
+      />
       <select
         id={id}
         aria-label="Devise"

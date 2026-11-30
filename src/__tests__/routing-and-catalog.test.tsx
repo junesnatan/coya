@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -29,18 +29,31 @@ describe('Routing, catalog accuracy, legacy redirects, and legal pages', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders homepage with accurate packaging weights and zero legacy weight errors', () => {
+  it('renders homepage with 2-slide hero, accurate packaging weights, and zero billboard or legacy weight errors', () => {
     const { container } = renderAtRoute('/');
 
+    expect(screen.getByText('1 / 2')).toBeInTheDocument();
     expect(screen.getAllByText(/La nature sur votre peau/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Crème COYA/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Lait COYA/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Lotion COYA/i).length).toBeGreaterThan(0);
 
+    expect(container.innerHTML).not.toContain('billboard');
+    expect(container.textContent).not.toMatch(/Pureté botanique|Le Rituel quotidien|Maison COYA/);
     expect(container.textContent).toContain('250 gr');
     expect(container.textContent).toContain('350 gr');
     expect(container.textContent).toContain('100 ml');
     expect(container.textContent).not.toMatch(/\b(50ml|200ml|150ml)\b/i);
+  });
+
+  it('supports product accordions and direct Commander maintenant checkout flow', async () => {
+    const { user } = renderAtRoute('/produit/lotion');
+
+    await user.click(screen.getByRole('button', { name: /Ingrédients naturels/i }));
+    expect(screen.getByText(/Huile essentielle de lavande/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Commander maintenant/i }));
+    expect(screen.getByRole('dialog', { name: /Finaliser votre commande COYA/i })).toBeInTheDocument();
   });
 
   it('redirects legacy .html URLs to modern product routes cleanly', () => {
@@ -81,19 +94,20 @@ describe('Routing, catalog accuracy, legacy redirects, and legal pages', () => {
 
   it('navigates across Mentions légales, Confidentialité, and Livraison & Retours from footer links', async () => {
     const { user } = renderAtRoute('/');
+    const footer = screen.getByRole('contentinfo');
 
-    await user.click(screen.getByRole('link', { name: 'Mentions légales' }));
+    await user.click(within(footer).getByRole('link', { name: 'Mentions légales' }));
     expect(screen.getByRole('heading', { name: 'Mentions légales' })).toBeInTheDocument();
     expect(screen.getByRole('main').textContent).toContain('COYA Beauty Co.');
     expect(screen.getByRole('main').textContent).toContain('+229 01 57 15 85 96');
 
-    await user.click(screen.getByRole('link', { name: 'Politique de confidentialité' }));
+    await user.click(within(footer).getByRole('link', { name: 'Politique de confidentialité' }));
     expect(
       screen.getByRole('heading', { name: 'Politique de confidentialité' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('main').textContent).toMatch(/localStorage/i);
 
-    await user.click(screen.getByRole('link', { name: 'Livraison & Retours' }));
+    await user.click(within(footer).getByRole('link', { name: 'Livraison & Retours' }));
     expect(screen.getByRole('heading', { name: /Livraison & Retours/i })).toBeInTheDocument();
     expect(screen.getByRole('main').textContent).toMatch(/entièrement gratuite/i);
     expect(screen.getByRole('main').textContent).toMatch(/paiement.*livraison/i);

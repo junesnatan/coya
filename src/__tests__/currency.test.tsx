@@ -33,6 +33,10 @@ describe('currency pure helpers', () => {
     expect(detectTimezoneCurrency('America/New_York')).toBe('USD');
     expect(detectTimezoneCurrency('America/Toronto')).toBe('USD');
     expect(detectTimezoneCurrency('America/Sao_Paulo')).toBe('USD');
+    expect(detectTimezoneCurrency('America/Belize')).toBe('USD');
+    expect(detectTimezoneCurrency('America/Guadeloupe')).toBe('EUR');
+    expect(detectTimezoneCurrency('America/Martinique')).toBe('EUR');
+    expect(detectTimezoneCurrency('America/Cayenne')).toBe('EUR');
     expect(detectTimezoneCurrency('Europe/Paris')).toBe('EUR');
     expect(detectTimezoneCurrency('Africa/Lagos')).toBe('EUR');
     expect(detectTimezoneCurrency('UTC')).toBe('EUR');
@@ -47,6 +51,12 @@ describe('currency pure helpers', () => {
     expect(mapCountryToCurrency('US')).toBe('USD');
     expect(mapCountryToCurrency('CA')).toBe('USD');
     expect(mapCountryToCurrency('BR')).toBe('USD');
+    expect(mapCountryToCurrency('BZ')).toBe('USD');
+    expect(mapCountryToCurrency('SR')).toBe('USD');
+    expect(mapCountryToCurrency('GY')).toBe('USD');
+    expect(mapCountryToCurrency('GP')).toBe('EUR');
+    expect(mapCountryToCurrency('MQ')).toBe('EUR');
+    expect(mapCountryToCurrency('GF')).toBe('EUR');
     expect(mapCountryToCurrency('FR')).toBe('EUR');
     expect(mapCountryToCurrency('NG')).toBe('EUR');
     expect(mapCountryToCurrency('GH')).toBe('EUR');

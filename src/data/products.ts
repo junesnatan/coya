@@ -1,17 +1,20 @@
 import type { CurrencyCode } from '../utils/currency';
-import cremeFront from '../assets/coya/creme-front.png';
-import cremeOpen from '../assets/coya/creme-open.png';
-import cremeTexture from '../assets/coya/creme-texture.jpg';
-import cremeLid from '../assets/coya/creme-lid.jpg';
-import cremeDuo from '../assets/coya/creme-duo.jpg';
-import cremeStack from '../assets/coya/creme-stack.jpg';
-import cremeLabelBack from '../assets/coya/creme-label-back.jpg';
-import laitDuo from '../assets/coya/lait-duo.png';
-import laitDetail from '../assets/coya/lait-detail.png';
-import lotionStudio from '../assets/coya/lotion-studio.png';
-import lotionOpen from '../assets/coya/lotion-open.jpg';
-import lotionBox from '../assets/coya/lotion-box.jpg';
-import lotionLabel from '../assets/coya/lotion-label.jpg';
+import cremeStudio from '../assets/coya/creme-studio.webp';
+import cremeFront from '../assets/coya/creme-front.webp';
+import cremeOpen from '../assets/coya/creme-open.webp';
+import cremeTexture from '../assets/coya/creme-texture.webp';
+import cremeLid from '../assets/coya/creme-lid.webp';
+import cremeDuo from '../assets/coya/creme-duo.webp';
+import cremeStack from '../assets/coya/creme-stack.webp';
+import cremeLabelBack from '../assets/coya/creme-label-back.webp';
+import laitStudio from '../assets/coya/lait-studio.webp';
+import laitDuo from '../assets/coya/lait-duo.webp';
+import laitDetail from '../assets/coya/lait-detail.webp';
+import lotionRefined from '../assets/coya/lotion-refined.webp';
+import lotionStudio from '../assets/coya/lotion-studio.webp';
+import lotionOpen from '../assets/coya/lotion-open.webp';
+import lotionBox from '../assets/coya/lotion-box.webp';
+import lotionLabel from '../assets/coya/lotion-label.webp';
 
 export type ProductId = 'creme' | 'lait' | 'lotion';
 
@@ -68,10 +71,11 @@ export const PRODUCTS: Product[] = [
       'Certifié bio • 100 % naturel',
     ],
     gallery: [
-      { src: cremeFront, alt: 'Pot de Crème nourrissante COYA 250 gr vu de face' },
+      { src: cremeStudio, alt: 'Pot de Crème nourrissante COYA 250 gr vu de face' },
       { src: cremeOpen, alt: 'Pot de Crème COYA ouvert avec son couvercle cuivré' },
       { src: cremeTexture, alt: 'Texture onctueuse de la Crème COYA dans son pot ouvert' },
       { src: cremeLid, alt: 'Crème COYA ouverte avec couvercle en métal brossé' },
+      { src: cremeFront, alt: 'Packshot original Crème COYA 250 gr' },
       { src: cremeDuo, alt: 'Vue recto et verso éco-responsable de la Crème COYA 250 gr' },
       { src: cremeStack, alt: 'Trois pots de Crème nourrissante COYA 250 gr' },
       { src: cremeLabelBack, alt: 'Étiquette et engagements environnementaux Crème COYA 250 gr' },
@@ -108,10 +112,11 @@ export const PRODUCTS: Product[] = [
       'Certifié bio • 100 % naturel',
     ],
     gallery: [
-      { src: laitDuo, alt: 'Flacons recto et verso du Lait nourrissant COYA 350 gr' },
+      { src: laitStudio, alt: 'Flacon Lait nourrissant COYA 350 gr en studio' },
+      { src: laitDuo, alt: 'Flacons recto et verso du Lait COYA 350 gr' },
       {
         src: laitDetail,
-        alt: 'Détail du verso du flacon Lait COYA 350 gr présentant les ingrédients et engagements écologiques',
+        alt: 'Détail des ingrédients et engagements du Lait COYA 350 gr',
       },
     ],
     hoverImage: laitDetail,
@@ -149,9 +154,10 @@ export const PRODUCTS: Product[] = [
       'Certifié bio • 100 % naturel',
     ],
     gallery: [
-      { src: lotionStudio, alt: 'Flacon pipette Lotion COYA 100 ml et son étui cylindrique' },
+      { src: lotionRefined, alt: 'Flacon pipette Lotion COYA 100 ml et son étui cylindrique' },
       { src: lotionOpen, alt: 'Coffret ouvert et flacon compte-gouttes Lotion COYA' },
       { src: lotionBox, alt: 'Présentation studio du coffret et du flacon Lotion COYA 100 ml' },
+      { src: lotionStudio, alt: 'Rendu original coffret et flacon Lotion COYA 100 ml' },
       { src: lotionLabel, alt: 'Détail de la formule complète sur l’étiquette Lotion COYA 100 ml' },
     ],
     hoverImage: lotionOpen,

@@ -4,22 +4,27 @@
 
 :root {
   --coya-ivory: #FAF8F4;
-  --coya-stone: #ECE8DF;
+  --coya-stone: #F2EFE9;
+  --coya-stone-warm: #ECE8DF;
   --coya-espresso: #2B1B16;
-  --coya-muted: #665750;
+  --coya-forest: #183D28;
+  --coya-muted: #63564F;
   --coya-terracotta: #8F492E;
   --coya-emerald: #1F6F43;
   --coya-copper: #C28E66;
+  --coya-cream-pill: #EFE2CC;
   --coya-hairline: #E2DBD0;
   --font-script: 'Alex Brush', cursive;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
 }
 
-html {
+html,
+body {
   scroll-behavior: smooth;
   background-color: var(--coya-ivory);
   color: var(--coya-espresso);
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -33,12 +38,6 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.font-script-flourish {
-  font-family: var(--font-script);
-  font-weight: 400;
-  letter-spacing: 0.01em;
 }
 
 @keyframes heroReveal {

@@ -183,4 +183,19 @@ describe('checkout utilities', () => {
       submitEmailOrder({ message: 'Test order' }, errFetch as unknown as typeof fetch),
     ).rejects.toThrow('Service indisponible');
   });
+
+  it('aborts email submission cleanly when endpoint hangs past timeout and suggests WhatsApp', async () => {
+    const hangingFetch = vi.fn(
+      (_url: string, init?: RequestInit) =>
+        new Promise<Response>((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            reject(new DOMException('The operation was aborted.', 'AbortError'));
+          });
+        }),
+    );
+
+    await expect(
+      submitEmailOrder({ message: 'Test timeout' }, hangingFetch as unknown as typeof fetch, 25),
+    ).rejects.toThrow(/délai.*WhatsApp/i);
+  });
 });

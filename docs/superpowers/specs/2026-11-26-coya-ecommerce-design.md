@@ -1,9 +1,15 @@
 # COYA — Spécification de Conception E-Commerce
 
-**Date :** 26 novembre 2026 (mise à jour finale 27 novembre 2026)  
+**Date :** 26 novembre 2026 (mise à jour finale 27–30 novembre 2026)  
 **Marque :** COYA Beauty Co. (*« La nature sur votre peau »*) — 123, Rue des Tropiques, Cotonou, Bénin (`www.coyabeauty.com` — `+229 01 57 15 85 96`)  
 **Approche retenue :** Application React + Vite + Tailwind CSS moderne (Approche 2)  
-**Direction artistique retenue :** Option A — *Atelier Botanique Ivoire* (Minimalisme clean-beauty + police script *Alex Brush*)
+**Direction artistique finale (référence utilisateur Pebble — Wellina + palette COYA) :** Structure éditoriale *Pebble Wellina* avec typographies **`Instrument Serif`** (titres éditoriaux normal/italique) + **`Geist`** (corps et UI) + **`Alex Brush`** (signature *« La nature sur votre peau »*) sur les couleurs COYA (`#FAF8F4` ivoire, `#F2EFE9`/`#ECE8DF` pierre, `#2B1B16` expresso, `#183D28` forêt, `#8F492E` terracotta, `#1F6F43` émeraude).  
+
+> **Amendements validés suite aux retours visuels finaux :**
+> - Carrousel **Hero réduit à 2 diapositives** (`L'éclat naturel sur votre peau.` et `Hydrate, nourrit, sublime.`), avec visuels éditoriaux générés sur mesure (`hero-elixir.webp`, `hero-maison.webp`).
+> - **Suppression du mockup de panneau publicitaire urbain** (`campaign-billboard` retiré) et ajout de photographies contextuelles / packshots studio raffinés (`creme-studio.webp`, `lait-studio.webp`, `lotion-refined.webp`, `ritual-lifestyle.webp`, `story-atelier.webp`) conservant fidèlement les emballages COYA réels en galerie.
+> - **Suppression des petits surtitres de début de section** pour une hiérarchie éditoriale épurée fidèle à Wellina.
+> - Alignement de toutes les pages système et modales sur le thème Wellina : fiche produit avec rail vertical gauche, double bouton *Ajouter au panier* / *Commander maintenant*, tiroir panier avec jauge livraison offerte & cross-sell rituel, modale de commande éditoriale scindée, pied de page sombre `#2B1B16` et pages légales éditoriales à onglets pilules.
 
 ---
 

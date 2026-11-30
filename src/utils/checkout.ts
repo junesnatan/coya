@@ -110,18 +110,37 @@ export function buildWhatsAppOrderUrl(message: string): string {
 export async function submitEmailOrder(
   payload: { message: string },
   fetchImpl: typeof fetch = fetch,
+  timeoutMs = 15000,
 ): Promise<void> {
-  const response = await fetchImpl(BRAND_CONTACT.emailEndpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      to: BRAND_CONTACT.orderEmail,
-      subject: 'Nouvelle Commande - COYA',
-      message: payload.message,
-    }),
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  let response: Response;
+  try {
+    response = await fetchImpl(BRAND_CONTACT.emailEndpoint, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        to: BRAND_CONTACT.orderEmail,
+        subject: 'Nouvelle Commande - COYA',
+        message: payload.message,
+      }),
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      throw new Error(
+        "Le délai d'envoi par e-mail est dépassé. Vous pouvez finaliser directement via WhatsApp.",
+      );
+    }
+    throw new Error(
+      "Impossible de contacter le serveur de commande. Vous pouvez également finaliser via WhatsApp.",
+    );
+  } finally {
+    clearTimeout(timer);
+  }
 
   if (!response.ok) {
     let errorMessage =

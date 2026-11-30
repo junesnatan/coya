@@ -13,7 +13,7 @@ import { ProductPage } from './pages/ProductPage';
 import { ShippingReturnsPage } from './pages/ShippingReturnsPage';
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -27,7 +27,7 @@ function ScrollManager() {
     if (typeof window.scrollTo === 'function') {
       window.scrollTo(0, 0);
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 }
@@ -49,7 +49,10 @@ export function AppContent({ fetchImpl, initialTimeZone }: AppContentProps) {
           <div className="flex-1">
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route path="/produit/:productId" element={<ProductPage />} />
+              <Route
+                path="/produit/:productId"
+                element={<ProductPage onOpenCheckout={() => setCheckoutOpen(true)} />}
+              />
               <Route path="/creme.html" element={<Navigate to="/produit/creme" replace />} />
               <Route path="/lait.html" element={<Navigate to="/produit/lait" replace />} />
               <Route path="/lotion.html" element={<Navigate to="/produit/lotion" replace />} />

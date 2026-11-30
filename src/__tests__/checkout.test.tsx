@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -10,18 +10,15 @@ import { CartProvider, useCart } from '../context/CartContext';
 import { CurrencyProvider } from '../context/CurrencyContext';
 
 function StorefrontShellHarness({ submitFetch }: { submitFetch?: typeof fetch }) {
-  const { openDrawer } = useCart();
+  const { openDrawer, addItem } = useCart();
   const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   return (
     <div>
       <CurrencySelector />
       <button onClick={openDrawer}>Ouvrir le panier</button>
-      <CartDrawer
-        onProceedToCheckout={() => {
-          setCheckoutOpen(true);
-        }}
-      />
+      <button onClick={() => addItem('lait', 1)}>Ajouter Lait</button>
+      <CartDrawer onProceedToCheckout={() => setCheckoutOpen(true)} />
       <CheckoutModal
         isOpen={checkoutOpen}
         onClose={() => setCheckoutOpen(false)}
@@ -46,6 +43,15 @@ function renderStorefront(submitFetch?: typeof fetch) {
     </MemoryRouter>,
   );
   return { user, ...view };
+}
+
+function fillCheckoutAddress(fields: { name: string; phone: string; email?: string; address: string }) {
+  fireEvent.change(screen.getByLabelText(/Nom complet/i), { target: { value: fields.name } });
+  fireEvent.change(screen.getByLabelText(/Téléphone/i), { target: { value: fields.phone } });
+  if (fields.email !== undefined) {
+    fireEvent.change(screen.getByLabelText(/Adresse e-mail/i), { target: { value: fields.email } });
+  }
+  fireEvent.change(screen.getByLabelText(/Ville, quartier/i), { target: { value: fields.address } });
 }
 
 describe('CartDrawer, CurrencySelector, and CheckoutModal interactions', () => {
@@ -77,7 +83,7 @@ describe('CartDrawer, CurrencySelector, and CheckoutModal interactions', () => {
     expect(screen.getByText(/Votre panier est vide/i)).toBeInTheDocument();
   });
 
-  it('blocks email submission without legal consent and submits once with confirmation receipt', async () => {
+  it('blocks email submission without legal consent, submits once, and resets form on Escape after confirmation', async () => {
     let resolveFetch!: (val: unknown) => void;
     const pendingPromise = new Promise((resolve) => {
       resolveFetch = resolve;
@@ -88,10 +94,12 @@ describe('CartDrawer, CurrencySelector, and CheckoutModal interactions', () => {
     await user.click(screen.getByText('Ouvrir le panier'));
     await user.click(screen.getByText('Finaliser la commande'));
 
-    await user.type(screen.getByLabelText(/Nom complet/i), 'Koffi Dossou');
-    await user.type(screen.getByLabelText(/Téléphone/i), '+229 01 97 11 22 33');
-    await user.type(screen.getByLabelText(/Adresse e-mail/i), 'koffi@example.com');
-    await user.type(screen.getByLabelText(/Ville, quartier/i), 'Fidjrossè, Cotonou');
+    fillCheckoutAddress({
+      name: 'Koffi Dossou',
+      phone: '+229 01 97 11 22 33',
+      email: 'koffi@example.com',
+      address: 'Fidjrossè, Cotonou',
+    });
 
     await user.click(screen.getByRole('button', { name: /Confirmer ma commande/i }));
     expect(screen.getByText(/Veuillez accepter la politique de confidentialité/i)).toBeInTheDocument();
@@ -112,18 +120,30 @@ describe('CartDrawer, CurrencySelector, and CheckoutModal interactions', () => {
     });
     expect(screen.getByText(/paiement.*livraison/i)).toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem('coya_cart') || '[]')).toEqual([]);
+
+    // Dismiss receipt via Escape, add a new item, reopen checkout: must show fresh form, not stale receipt
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await user.click(screen.getByText('Ajouter Lait'));
+    await user.click(screen.getByText('Ouvrir le panier'));
+    await user.click(screen.getByText('Finaliser la commande'));
+
+    expect(screen.queryByText(/Commande enregistrée/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Confirmer ma commande/i })).toBeInTheDocument();
   });
 
-  it('opens WhatsApp without requiring email and preserves cart until user confirms send', async () => {
+  it('opens WhatsApp with clickable fallback link, preserves cart until confirmed, and resets phase if dismissed', async () => {
+    // Simulate popup blocker returning null
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
     const { user } = renderStorefront();
 
     await user.click(screen.getByText('Ouvrir le panier'));
     await user.click(screen.getByText('Finaliser la commande'));
 
-    await user.type(screen.getByLabelText(/Nom complet/i), 'Sèna Akpo');
-    await user.type(screen.getByLabelText(/Téléphone/i), '+229 01 96 44 55 66');
-    await user.type(screen.getByLabelText(/Ville, quartier/i), 'Cadjèhoun, Cotonou');
+    fillCheckoutAddress({
+      name: 'Sèna Akpo',
+      phone: '+229 01 96 44 55 66',
+      address: 'Cadjèhoun, Cotonou',
+    });
     await user.click(screen.getByRole('checkbox'));
 
     await user.click(screen.getByRole('button', { name: /Commander via WhatsApp/i }));
@@ -137,6 +157,22 @@ describe('CartDrawer, CurrencySelector, and CheckoutModal interactions', () => {
       { id: 'creme', quantity: 1 },
     ]);
 
+    const fallbackLink = screen.getByRole('link', { name: /Ouvrir WhatsApp/i });
+    expect(fallbackLink).toHaveAttribute(
+      'href',
+      expect.stringContaining('https://wa.me/2290157158596?text='),
+    );
+    expect(screen.getByText(/fenêtre bloquée/i)).toBeInTheDocument();
+
+    // Close modal via X without confirming send, edit cart, reopen -> must show form (not stale whatsapp-pending)
+    await user.click(screen.getByLabelText('Fermer la fenêtre de commande'));
+    await user.click(screen.getByText('Ajouter Lait'));
+    await user.click(screen.getByText('Ouvrir le panier'));
+    await user.click(screen.getByText('Finaliser la commande'));
+    expect(screen.queryByRole('link', { name: /Ouvrir WhatsApp/i })).not.toBeInTheDocument();
+
+    // Now re-trigger WhatsApp and explicitly confirm sending -> clears cart
+    await user.click(screen.getByRole('button', { name: /Commander via WhatsApp/i }));
     await user.click(screen.getByRole('button', { name: /J['’]ai envoyé sur WhatsApp/i }));
     expect(JSON.parse(localStorage.getItem('coya_cart') || '[]')).toEqual([]);
   });
